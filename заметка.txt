@@ -1,0 +1,12 @@
+1. В resources -> application.properties настройте необходимую конфигурацию
+2. В package -> entity -> провтсавьте все необходимые аннотацию (чтобы pojo )
+3. В package -> model -> dto -> создаем для каждого класса (UserRequest и UserResponse)
+4. В package -> repository -> тоже создать для каждого класса.Чтобы РАБОТАТЬ С БД( SpringBoot уроктон коросунор)
+5. В package -> service -> пишем всю логику (crud )
+
+   ApplicationService (save,getAll,update,removeById,download,myApplication,appUserByStatus
+   GenreService (save,findById,findAll,update,removeById,searchAndPagination)
+   InfoUserService (save, findById,findAll,update)
+   MailService (save,sendMessage,sendSetPasswordEmail)
+   UserService (registration, login, searchAndPagination,findById, update,removeById,forgotPassword,setPassword)
+6. В package -> controller -> нужно написать
