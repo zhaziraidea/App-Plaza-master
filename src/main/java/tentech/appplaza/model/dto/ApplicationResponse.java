@@ -17,8 +17,7 @@ public class ApplicationResponse {
     private String description;
     private String version;
     private Status appStatus;
-//    private String genreName;
-    private GenreResponse genreId;
-//    private GenreResponse genreResponse;
+    private String genreName;
+    private GenreResponse genre;
     private LocalDate localDate;
 }

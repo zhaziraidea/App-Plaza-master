@@ -11,6 +11,7 @@ public class ApplicationRequest {
     private String description;
     private String version;
     private Status appStatus;
+    private String genreName;
     private Long genreId;
 }
 

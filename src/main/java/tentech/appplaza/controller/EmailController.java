@@ -1,19 +1,16 @@
 package tentech.appplaza.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tentech.appplaza.entity.MailSender;
 import tentech.appplaza.service.EmailSenderService;
-import tentech.appplaza.service.UserService;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/email")
 public class EmailController {
-    @Autowired
-    private EmailSenderService emailSenderService;
-    private UserService userService;
+
+    private final EmailSenderService emailSenderService;
 
     @PostMapping("/sendMail")
     public String sendMail(@RequestBody MailSender mailSender){

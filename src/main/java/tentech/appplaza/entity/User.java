@@ -25,7 +25,7 @@ public class User implements UserDetails {
     private String name;
     private String email;
     private String password;
-    private String resetCode;
+    private Long resetCode;
     private LocalDate createDate;
     private Status status;
 

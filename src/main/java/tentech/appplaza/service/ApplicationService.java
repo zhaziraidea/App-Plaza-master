@@ -1,7 +1,6 @@
 package tentech.appplaza.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tentech.appplaza.entity.Application;
 import tentech.appplaza.entity.Genre;
@@ -10,10 +9,11 @@ import tentech.appplaza.mapper.ApplicationMapper;
 import tentech.appplaza.model.dto.ApplicationRequest;
 import tentech.appplaza.model.dto.ApplicationResponse;
 import tentech.appplaza.repository.ApplicationRepository;
+import tentech.appplaza.repository.GenreRepository;
 import tentech.appplaza.repository.UserRepository;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -22,14 +22,17 @@ public class ApplicationService {
 
     private final ApplicationRepository applicationRepository;
     private final ApplicationMapper applicationMapper;
-//    private final GenreMapper genreMapper;
-    private final UserService userService;
     private final UserRepository userRepository;
+    private final GenreRepository genreRepository;
 
     public ApplicationResponse saveApp(ApplicationRequest applicationRequest) {
         Application application = applicationMapper.mapToEntity(applicationRequest);
-        application.setGenreName(applicationRequest.getName());
-
+        Optional<Genre> genre = genreRepository.findById(applicationRequest.getGenreId());
+        if (genre.isEmpty()){
+            throw new RuntimeException("Not found genre with this id");
+        }
+        application.setGenre(genre.get());
+        application.setGenreName(genre.get().getGenreName());
         applicationRepository.save(application);
         return applicationMapper.mapToResponse(application);
     }
@@ -38,21 +41,18 @@ public class ApplicationService {
         Application application = applicationRepository.findById(id).get();
         return applicationMapper.mapToResponse(application);
     }
-//
-//    public List<ApplicationResponse> findAll(){
-//
-////            List<Application> applications = applicationRepository.findAll();
-////           return mapToList(applications);
-//        return applicationRepository.findAll()
-//                .stream()
-//                .map(mapToList()
-//    }
+
+    public List<ApplicationResponse> findAll(){
+            List<Application> applications = applicationRepository.findAll();
+           return mapToList(applications);
+    }
+
+
     public void deleteById(Long id) {
         applicationRepository.deleteById(id);
     }
 
     public ApplicationResponse updateById(Long id, ApplicationRequest applicationRequest) {
-//        Application oldApp = a
         Application application = new Application();
         application.setName(applicationRequest.getName());
         application.setDescription(applicationRequest.getDescription());
@@ -60,7 +60,6 @@ public class ApplicationService {
         applicationRepository.save(application);
         return applicationMapper.mapToResponse(application);
     }
-
 
     public List<ApplicationResponse> mapToList(List<Application> applications) {
         List<ApplicationResponse> applicationResponses = new ArrayList<>();
@@ -86,5 +85,4 @@ public class ApplicationService {
                 .stream()
                 .map(applicationMapper :: mapToResponse).toList();
     }
-
 }

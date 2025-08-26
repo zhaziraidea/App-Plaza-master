@@ -1,21 +1,19 @@
 package tentech.appplaza.mapper;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Component;
 import tentech.appplaza.entity.Application;
 import tentech.appplaza.model.dto.ApplicationRequest;
 import tentech.appplaza.model.dto.ApplicationResponse;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
 
 @Component
 @RequiredArgsConstructor
 public class ApplicationMapper {
 
+    private final GenreMapper genreMapper;
 
     public ApplicationResponse mapToResponse(Application application) {
         return ApplicationResponse.builder()
@@ -23,10 +21,9 @@ public class ApplicationMapper {
                 .name(application.getName())
                 .version(application.getVersion())
                 .description(application.getDescription())
-//                .genreName(application.getGenreName())
-//                .genreId(genreMapper.mapToResponse(application.getGenre()))
+                .genreName(application.getGenreName())
+                .genre(genreMapper.mapToResponse(application.getGenre()))
                 .appStatus(application.getAppStatus())
-//                .genreResponse(genreMapper.mapToResponse(application.getGenre()))
                 .localDate(application.getLocalDate())
                 .build();
     }
@@ -45,9 +42,7 @@ public class ApplicationMapper {
                 .description(applicationRequest.getDescription())
                 .appStatus(applicationRequest.getAppStatus())
                 .version(applicationRequest.getVersion())
-//                .genreName(applicationRequest.getName())
                 .localDate(LocalDate.now())
                 .build();
     }
-
 }

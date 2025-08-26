@@ -3,7 +3,6 @@ package tentech.appplaza.model.dto;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDate;
 
 @Setter
@@ -11,7 +10,7 @@ import java.time.LocalDate;
 @Builder
 public class GenreResponse {
     private Long id;
-    private String name;
+    private String genreName;
     private String description;
     private LocalDate createDate;
 }

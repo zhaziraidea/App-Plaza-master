@@ -32,7 +32,7 @@ public class Application {
     private List<User> userList = new ArrayList<>();
 
 
-    @ManyToOne(cascade = {CascadeType.DETACH, CascadeType.PERSIST, CascadeType.REFRESH})
+    @ManyToOne(cascade = {CascadeType.DETACH, CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.MERGE}, fetch = FetchType.EAGER)
     @JoinColumn(name = "genre_id")
 //    @JsonIgnore
     private Genre genre;

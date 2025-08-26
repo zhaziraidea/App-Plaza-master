@@ -7,7 +7,6 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-
 import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
@@ -16,6 +15,7 @@ import java.util.function.Function;
 
 @Service
 public class JwtUtil {
+
     @Value("N2FiMzEyZDYzYWZlY2EzZTAyM2YwZTVkMjA1MzM2NWIwZWZlYTIxOGMwNDc3YjBi")
     private String secretKey;
     private final Long TOKEN_EXPIRATION = 24 * 7 * 60 * 60 * 1000L;
@@ -28,6 +28,7 @@ public class JwtUtil {
                 .signWith(SignatureAlgorithm.HS256, Keys.hmacShaKeyFor(Base64.getDecoder().decode(secretKey)))
                 .compact();
     }
+
     // генерация токен
     public String generateToken(UserDetails userDetails) {
         HashMap<String, Object> claims = new HashMap<>();
@@ -44,6 +45,7 @@ public class JwtUtil {
         final Claims claims = getAllClaimsFromToken(token);
         return function.apply(claims);
     }
+
     // убактысын карайт
     public Date getExpirationDateFromToken(String token) {
         return getAllClaimsFromToken(token).getExpiration();
@@ -67,5 +69,4 @@ public class JwtUtil {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, email);
     }
-
 }

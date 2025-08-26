@@ -20,7 +20,6 @@ import tentech.appplaza.repository.RoleRepository;
 import tentech.appplaza.repository.UserRepository;
 import tentech.appplaza.mapper.LoginMapper;
 import tentech.appplaza.security.jwt.JwtUtil;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,6 +29,7 @@ import java.util.Random;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final JwtUtil jwtUtil;
@@ -78,10 +78,10 @@ public class UserService {
         return loginMapper.loginMap(jwt, user);
     }
 
-    public void sendSetPasswordEmail(String email) throws MessagingException {
+    public void sendResetCodeForPassword(String email) throws MessagingException {
         User user = userRepository.findByEmail(email);
 //                .orElseThrow(() -> new NotFoundExcepption("User with: " + email + " not found !"));
-        String strCode = String.valueOf(user.getResetCode());
+        Long strCode = user.getResetCode();
         userRepository.save(user);
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
         MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage);
@@ -96,20 +96,20 @@ public class UserService {
 //                .orElseThrow(() -> new NotFoundExcepption("User with: "+email+" not found !"));
         Random random = new Random();
         Long resetCod = random.nextLong(10000000);
-        user.setResetCode(String.valueOf(resetCod));
+        user.setResetCode(resetCod);
         userRepository.save(user);
         try {
-            sendSetPasswordEmail(email);
+            sendResetCodeForPassword(email);
         } catch (MessagingException e) {
-            throw new RuntimeException("User with: "+email+" not found !");
+            throw new RuntimeException("User with: " + email + " not found !");
         }
         return "Please check your email to set new password to your account";
     }
 
-    public String setPassword(String email, String resetCode, String newPassword, String confirmPassword) {
+    public String setNewPassword(String email, Long resetCode, String newPassword, String confirmPassword) {
         User user = userRepository.findByEmail(email);
 //                .orElseThrow(() -> new RuntimeException("User with: "+email+" not found !"));
-        if (user.getResetCode().equals(resetCode)) {
+        if (resetCode.equals(user.getResetCode())) {
             if (newPassword.equals(confirmPassword)) {
                 user.setPassword(passwordEncoder.encode(newPassword));
             } else {
@@ -122,13 +122,11 @@ public class UserService {
         return "New password set successfully login with this password";
     }
 
-
     public UserResponse findById(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found with id " + id));
         return userMapper.mapToResponse(user);
     }
-
 
     public List<UserResponse> findAll() {
         List<User> users = userRepository.findAll();

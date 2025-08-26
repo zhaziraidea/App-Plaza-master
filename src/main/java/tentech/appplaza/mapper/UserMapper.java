@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 import tentech.appplaza.entity.User;
 import tentech.appplaza.model.dto.UserRequest;
 import tentech.appplaza.model.dto.UserResponse;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +12,7 @@ import java.util.List;
 @Component
 @AllArgsConstructor
 public class UserMapper {
+
     private final RoleMapper roleMapper;
 
     public UserResponse mapToResponse(User user) {
@@ -30,7 +30,6 @@ public class UserMapper {
         user.setName(userRequest.getName());
         user.setEmail(userRequest.getEmail());
         user.setStatus(userRequest.getStatus());
-//        user.setPassword(userRequest.getPassword());
         user.setCreateDate(LocalDate.now());
         return user;
     }

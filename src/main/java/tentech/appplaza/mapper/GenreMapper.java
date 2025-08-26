@@ -1,35 +1,22 @@
 package tentech.appplaza.mapper;
 
-
 import org.springframework.stereotype.Component;
 import tentech.appplaza.entity.Genre;
 import tentech.appplaza.model.dto.GenreRequest;
 import tentech.appplaza.model.dto.GenreResponse;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Component
 public class GenreMapper {
 
-//    public GenreResponse mapToResponse(Genre genre) {
-//        if(genre.getName() != null){
-//            throw new RuntimeException("genre is nulll");
-//        }
-//        else {
-//            return GenreResponse.builder()
-//                    .id(genre.getId())
-//                    .name(genre.getName())
-//                    .description(genre.getDescription())
-//                    .createDate(LocalDate.now())
-//                    .build();
-//        }
-//    }
-
     public GenreResponse mapToResponse(Genre genre){
         return GenreResponse.builder()
                 .id(genre.getId())
-                .name(genre.getName())
+                .genreName(genre.getGenreName())
                 .description(genre.getDescription())
                 .createDate(genre.getCreateDate())
                 .build();
@@ -37,16 +24,17 @@ public class GenreMapper {
 
     public Genre mapToEntity (GenreRequest genreRequest){
         return Genre.builder()
-                .name(genreRequest.getName())
+                .genreName(genreRequest.getName())
                 .description(genreRequest.getDescription())
                 .createDate(LocalDate.now())
                 .build();
     }
 
-//    public Genre mapToEntity(GenreRequest genreRequest) {
-//        Genre genre = new Genre();
-//        genre.setName(genreRequest.getName());
-//        genre.setDescription(genreRequest.getDescription());
-//        return genre;
-//    }
+    public List<GenreResponse> mapToList(List<Genre> genres) {
+        List<GenreResponse> genreResponses = new ArrayList<>();
+        for (Genre genre : genres) {
+            genreResponses.add(mapToResponse(genre));
+        }
+        return genreResponses;
+    }
 }

@@ -33,14 +33,6 @@ public class SecurityConfig {
         return new UserDetailsServiceImpl();
     }
 
-//    @Bean
-//    public DaoAuthenticationProvider authenticationProvider() {
-//        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-//        provider.setPasswordEncoder(passwordEncoder());
-//        provider.setUserDetailsService(userDetailsService());
-//        return provider;
-//    }
-
     @Bean
     public AuthenticationManager authenticationProvider() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
@@ -55,11 +47,11 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> {
-                    authorize.requestMatchers("/api/user/save", "/api/user/login", "/api/user/sendMail", "/api/user/forgot-password", "/api/user/set-password").permitAll()
-                            .requestMatchers("/api/user/").hasRole("ADMIN")
-                            .requestMatchers("/api/app/**").hasRole("ADMIN")
-//                            .requestMatchers("/api/genre/**").hasRole("ADMIN")
-//                            .requestMatchers("/api/user/{id}").hasAuthority("ADMIN")
+                    authorize.requestMatchers("/api/user/save", "/api/user/login", "/api/user/sendMail", "/api/user/send-password-reset-code", "/api/user/reset-password").permitAll()
+                            .requestMatchers("/api/user/**").hasRole("ADMIN")
+                            .requestMatchers("/api/genre/**").hasAuthority("ADMIN")
+                            .requestMatchers("/api/app/**").hasAuthority("ADMIN")
+                            .requestMatchers("/api/userInfo/**").hasAuthority("USER")
                             .requestMatchers(
                                     "/v3/api-docs/",
                                     "/swagger-ui/",
