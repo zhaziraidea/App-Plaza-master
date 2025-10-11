@@ -39,7 +39,6 @@ public class UserService {
     private final UserMapper userMapper;
     private final JavaMailSender javaMailSender;
 
-
     public UserResponse save(UserRequest userRequest) {
         User user = userMapper.mapToEntity(userRequest);
         if (user.getName().length() < 2 || !user.getEmail().contains("@")) {

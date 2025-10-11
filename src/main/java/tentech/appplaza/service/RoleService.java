@@ -21,7 +21,6 @@ public class RoleService {
     public RoleResponse saveRole(RoleRequest roleRequest) {
         Role role = roleMapper.mapToEntity(roleRequest);
         roleRepository.save(role);
-        System.out.println(role.getRoleName()+"rollsave");
         return roleMapper.mapToResponse(role);
     }
 }
